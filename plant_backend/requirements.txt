@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Plant Phenotyping Traits Dashboard — Backend Requirements
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Setup instructions:
+#   1. Create a virtual environment:
+#        python -m venv venv
+#        source venv/bin/activate        # Mac/Linux
+#        venv\Scripts\activate           # Windows
+#
+#   2. Install requirements:
+#        pip install -r requirements.txt
+#
+#   3. GroundingDINO + FastSAM must be installed manually from third_party/:
+#        pip install -e third_party/GroundingDINO
+#        pip install -e third_party/fastsam
+#
+#   4. Download model weights into third_party/weights/:
+#        groundingdino_swint_ogc.pth
+#        FastSAM-x.pt
+#
+#   5. Run migrations:
+#        python manage.py migrate
+#
+#   6. Open SSH tunnel (for MySQL):
+#        ssh -L 3307:172.18.0.2:3306 root@172.104.187.5 -N
+#
+#   7. Start server:
+#        python manage.py runserver
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Django core ───────────────────────────────────────────────────────────────
+Django==5.2.8
+djangorestframework==3.15.2
+django-cors-headers==4.4.0
+
+# ── Database ──────────────────────────────────────────────────────────────────
+PyMySQL==1.1.1                  # MySQL connector (used instead of mysqlclient)
+
+# ── Computer Vision ───────────────────────────────────────────────────────────
+opencv-python==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+
+# ── Deep Learning (GroundingDINO + FastSAM) ───────────────────────────────────
+torch==2.2.2
+torchvision==0.17.2
+
+# ── HTTP requests (for sync_images) ──────────────────────────────────────────
+requests==2.32.3
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+scipy==1.13.1                   # used internally by some vision libs

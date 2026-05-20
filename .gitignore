@@ -1,0 +1,35 @@
+# Python envs
+.venv/
+venv/
+plant_backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Frontend dependencies/build
+node_modules/
+plant_phenotyping/node_modules/
+dist/
+build/
+
+# Secrets/env
+.env
+*.env
+plant_backend/.env
+plant_phenotyping/.env
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Logs/cache
+*.log
+.cache/
+
+# Archives
+*.zip
+*.rar
+*.7z
